@@ -152,7 +152,12 @@ KIT.register("house", function () {
   function pair(x, y, z, strange, normal) { var g = new T.Group(); g.position.set(x, y, z); scene.add(g); strange.forEach(function (o) { g.add(o); }); var n = new T.Group(); normal.forEach(function (o) { n.add(o); }); g.add(n); return { g: g, s: strange, n: n }; }
   function tv(draw) { var t = C.canvasTex(256, 160, draw); var m = new T.Mesh(new T.PlaneGeometry(2.3, 1.3), new T.MeshBasicMaterial({ map: t })); return m; }
   var TVJ = tv(function (g, w, h) { g.fillStyle = "#6a9a4a"; g.fillRect(0, 0, w, h); g.fillStyle = "#c8c8d0"; g.fillRect(40, 60, 30, 60); g.fillRect(180, 60, 30, 60); g.strokeStyle = "#8a5a2a"; g.lineWidth = 6; g.beginPath(); g.moveTo(70, 80); g.lineTo(170, 70); g.moveTo(180, 80); g.lineTo(90, 74); g.stroke(); g.fillStyle = "#fff"; g.font = "bold 22px sans-serif"; g.fillText("JOUST! Gloucester 7", 30, 30); });
-  var TVF = tv(function (g, w, h) { g.fillStyle = "#3a8a3a"; g.fillRect(0, 0, w, h); g.strokeStyle = "#fff"; g.lineWidth = 2; for (var i = 1; i < 6; i++) { g.beginPath(); g.moveTo(i * 42, 0); g.lineTo(i * 42, h); g.stroke(); } g.fillStyle = "#c83a3a"; g.beginPath(); g.arc(90, 90, 8, 0, 7); g.arc(150, 70, 8, 0, 7); g.fill(); g.fillStyle = "#fff"; g.font = "bold 22px sans-serif"; g.fillText("FOOTBALL  14-10", 40, 30); });
+  var TVF = tv(function (g, w, h) {   // the Great British Bake Off: a white tent, bunting, and a cake
+    g.fillStyle = "#bfe4f8"; g.fillRect(0, 0, w, h); g.fillStyle = "#7ac06a"; g.fillRect(0, 118, w, 42);
+    g.fillStyle = "#ffffff"; g.beginPath(); g.moveTo(30, 118); g.lineTo(128, 50); g.lineTo(226, 118); g.fill();
+    var bc = ["#e84a6a", "#4a9ae8", "#f0c040", "#5ac06a"]; for (var b = 0; b < 9; b++) { g.fillStyle = bc[b % 4]; g.beginPath(); g.moveTo(40 + b * 20, 60 + Math.abs(b - 4) * 6); g.lineTo(50 + b * 20, 60 + Math.abs(b - 4) * 6); g.lineTo(45 + b * 20, 72 + Math.abs(b - 4) * 6); g.fill(); }
+    g.fillStyle = "#f4d8a8"; g.fillRect(100, 92, 56, 26); g.fillStyle = "#ff8ab8"; g.fillRect(100, 88, 56, 8); g.fillStyle = "#e84a4a"; g.beginPath(); g.arc(128, 84, 6, 0, 7); g.fill();
+    g.fillStyle = "#2a2a4a"; g.font = "bold 18px sans-serif"; g.fillText("The Great British Bake Off", 14, 26); });
   var items = [];
   function photo(col, txt) { var m = K.sign(txt, { w: 0.5, tw: 256, th: 320, size: 60, bg: col, color: "#2a1a10" }); return m; }
   items.push(pair(1.6, 1.5, -7.47, [TVJ], [TVF]));
@@ -164,7 +169,7 @@ KIT.register("house", function () {
   items.push(pair(12.5, 1.2, -7.3, [mesh(new T.CylinderGeometry(0.25, 0.3, 0.5, 12), std("#6a4a2a"))], [mesh(new T.BoxGeometry(0.5, 0.35, 0.4), std("#c8c8d0", { m: 0.6 }))]));   // a butter churn, then the toaster
   items.push(pair(-1, 0.05, -3, [], []));   // the tenth: Baku slurps the wobble out of the air
   items[3].n.children[0].rotation.y = 0;
-  var WOBNAMES = ["The joust turns back into football", "The pheasant turns back into lasagna", "The kerosene lantern is a lamp again", "The cavemen turn back into Isla's family", "The penguins turn back into Isla's family", "The Victorians turn back into Isla's family", "The holly turns back into juniper", "The sundial is a clock again", "The butter churn is a toaster again", "SLURP! Baku eats the wobbly feeling"];
+  var WOBNAMES = ["The joust turns back into the Great British Bake Off", "The pheasant turns back into lasagna", "The kerosene lantern is a lamp again", "The cavemen turn back into Isla's family", "The penguins turn back into Isla's family", "The Victorians turn back into Isla's family", "The holly turns back into juniper", "The sundial is a clock again", "The butter churn is a toaster again", "SLURP! Baku eats the wobbly feeling"];
   var wobble = { v: 0 };
   function setItem(it, normal) { it.s.forEach(function (o) { o.visible = !normal; }); it.n.visible = normal; }
   W.ticks.push(function (t) { items.forEach(function (it, k) { if (!it.n.visible || wobble.v > 0.5) it.g.rotation.z = Math.sin(t * 3 + k) * 0.06 * wobble.v; else it.g.rotation.z = 0; }); });

@@ -247,7 +247,7 @@ window.STORY = (function () {
       stages: [
         { team: ["kuromi", "baku"],
           enc: { type: "puzzle", title: "The Living Room Goes Wobbly", goal: "A ripple is wobbling through the house. Every word turns one thing back into what it was.", done: "Everything's back to normal!", pool: "house", music: "mischief" },
-          start: [["dad", "HONEY! The TV is doing something weird! The football game turned into a JOUST!"], ["mom", "I put a lasagna in the oven. I'm almost sure of it. Now it's a pheasant."], ["kuromi", "I'll fix it! STOP CHANGING! ...Okay, now it's a family of penguins. That's not better."]],
+          start: [["dad", "HONEY! The TV is doing something weird! The Great British Bake Off turned into a JOUST!"], ["mom", "I put a lasagna in the oven. I'm almost sure of it. Now it's a pheasant."], ["kuromi", "I'll fix it! STOP CHANGING! ...Okay, now it's a family of penguins. That's not better."]],
           after: [["baku", "Sorry. I slurped the wobbly feeling. It tasted like history class."], ["isla", "Baku, you're amazing."], ["dad", "Okay. Now I know something weird is going on."]] },
         { team: ["kuromi", "baku"], chain: true, cine: "notebook",
           enc: { type: "battle", title: "The Words Come Off the Page", foe: "The Word Tornado", goal: "Isla's story is spinning off the page! Every word you spell catches a flying word and puts it back in the notebook.", done: "FLASH!", music: "gobbler" },
@@ -368,7 +368,7 @@ window.STORY = (function () {
     intro: [
       "It was the Sunday before Thanksgiving, and Isla's house smelled like cinnamon. The all-school Spelling Bee was on December 8th. Fifteen days away. She had counted.",
       "\"Three Bee words. The hard ones,\" said Mom. \"Your first word is arachnid.\" \"A-R-A-C-H-N-I-D,\" said Isla. \"Anything with eight legs.\"",
-      "Last year she had been the runner-up. She had lost on \"bouquet,\" because she forgot the silent u. This year, she was ready.",
+      "Last year, when she was only in 2nd grade, Isla had been the runner-up. Second place in the whole school! This year, she was ready.",
       "Then Mom's phone buzzed. \"That's strange. The weather app says there's a torrential snowstorm in Scottsdale.\" The sun was shining. It was seventy-two degrees.",
       "But on the front lawn, a single snowflake was drifting down out of the clear blue sky. Then another. They fell on one small patch of grass, and they didn't melt.",
       "On Monday, the weird things got weirder. Horse-drawn carriages on Scottsdale Road. A puddle of seawater with a starfish in it, outside the library.",
