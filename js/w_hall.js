@@ -24,8 +24,8 @@ KIT.register("hall", function () {
   var ground = W.ground = mesh(new T.PlaneGeometry(260, 260), std("#2a221e", { r: 1 }), 0, -0.12, 0); ground.rotation.x = -Math.PI / 2; scene.add(ground);
   var B = K.Batch({ r: 0.85 });
   // ---- the Great Hall
-  K.room(B, W, { x: 0, z: -8, w: 28, d: 32, h: 7, floor: "#6a625a", floor2: "#5e564e", wall: "#8a8278", trim: "#5a4a3a", tile: 1.6 });
-  for (var i = 0; i < 8; i++) { B.add(new T.BoxGeometry(1.2, 7, 1.2), V(-13.8, 3.5, -22 + i * 4), null, 1, "#9a9288"); B.add(new T.BoxGeometry(1.2, 7, 1.2), V(13.8, 3.5, -22 + i * 4), null, 1, "#9a9288"); }
+  K.room(B, W, { x: 0, z: -8, w: 28, d: 32, h: 7, floor: "#6a625a", floor2: "#5e564e", wall: "#8a8278", trim: "#5a4a3a", tile: 1.6, doorR: [0, 3.6] });
+  for (var i = 0; i < 8; i++) { B.add(new T.BoxGeometry(1.2, 7, 1.2), V(-13.8, 3.5, -22 + i * 4), null, 1, "#9a9288"); if (Math.abs(-22 + i * 4) > 2.5) B.add(new T.BoxGeometry(1.2, 7, 1.2), V(13.8, 3.5, -22 + i * 4), null, 1, "#9a9288"); }
   for (i = 0; i < 6; i++) { var wg = C.glowSprite("#ffc070", 2.6, 0.7); wg.position.set(-12 + i * 4.8, 5.2, -23.7); scene.add(wg); }
   var CLOTH = ["#e07a2a", "#e0b040", "#e07a2a", "#e0b040"], TX = [-9, -3, 3, 9];
   TX.forEach(function (x, k) {
@@ -44,11 +44,13 @@ KIT.register("hall", function () {
   B.add(new T.BoxGeometry(18, 0.12, 2), V(0, 1.05, -20.5), null, 1, "#e0b040"); B.add(new T.BoxGeometry(17.6, 1, 1.8), V(0, 0.5, -20.5), null, 1, "#5a3a22");
   B.add(new T.BoxGeometry(20, 0.4, 4), V(0, 0.2, -20.6), null, 1, "#4a4038"); K.box(W, 0, -20.5, 18, 2.4);
   // the brazier in the middle, roasting sweet potatoes
-  B.add(new T.CylinderGeometry(0.9, 0.5, 1, 14), V(0, 0.5, 4.5), null, 1, "#3a3a3e"); K.round(W, 0, 4.5, 1.2);
+  B.add(new T.CylinderGeometry(0.9, 0.5, 1, 14), V(7, 0.5, 6), null, 1, "#3a3a3e"); K.round(W, 7, 6, 1.2);
   // banners
   [["#a8202a", "#e8b030"], ["#1a5a2a", "#c0c0c8"], ["#1a3a8a", "#c08a3a"], ["#e8c030", "#1a1a1a"]].forEach(function (b, k) { B.add(new T.BoxGeometry(2.2, 4, 0.08), V(-9 + k * 6, 4.4, -23.75), null, 1, b[0]); B.add(new T.BoxGeometry(1.2, 1.2, 0.1), V(-9 + k * 6, 4.8, -23.7), null, 1, b[1]); });
   // ---- McGonagall's study, through the side door
-  K.room(B, W, { x: 22, z: 0, w: 11, d: 18, floor: "#7a3a2a", floor2: "#6e3426", wall: "#9a8a7a", trim: "#4a3a2a" });
+  K.room(B, W, { x: 22, z: 0, w: 11, d: 18, floor: "#7a3a2a", floor2: "#6e3426", wall: "#9a8a7a", trim: "#4a3a2a", doorL: [0, 3.6] });
+  // the corridor between the Great Hall and the study
+  B.add(new T.BoxGeometry(2.6, 0.1, 3.6), V(15.25, -0.05, 0), null, 1, "#6a625a");
   B.add(new T.BoxGeometry(3, 2.6, 0.8), V(22, 1.3, -8.6), null, 1, "#7a7068"); B.add(new T.BoxGeometry(1.8, 1.4, 0.6), V(22, 0.7, -8.3), null, 1, "#1a1210");
   K.rug(B, 22, -3.5, 5, 3.6, "#2a5a3a", "#c8a050");
   K.table(B, W, 25.5, -6, 2.4, 1.2, 0.85, "#5a3a22");
@@ -65,8 +67,8 @@ KIT.register("hall", function () {
   var dm = new T.Object3D();
   W.ticks.push(function (t) { for (var j = 0; j < n; j++) { var c = cp[j], y = c.y + Math.sin(t * 0.8 + c.ph) * 0.2; dm.position.set(c.x, y, c.z); dm.updateMatrix(); cand.setMatrixAt(j, dm.matrix); fp[j * 3] = c.x; fp[j * 3 + 1] = y + 0.35; fp[j * 3 + 2] = c.z; } cand.instanceMatrix.needsUpdate = true; fg.attributes.position.needsUpdate = true; });
   var leaves = C.field({ n: 120, r: 13, y0: 0.5, y1: 9, size: 0.35, color: "#ff9a3a", vy: -0.6, wander: 0.6, normal: true }); leaves.position.set(0, 0, -8); scene.add(leaves); K.tickable(W, leaves);
-  var fire = C.field({ n: 30, r: 0.6, y0: 1, y1: 2.6, size: 0.6, color: "#ffa030", vy: 1, wander: 0.2 }); fire.position.set(0, 0, 4.5); scene.add(fire); K.tickable(W, fire);
-  var fireL = new T.PointLight("#ff9a40", 2, 12, 2); fireL.position.set(0, 2, 4.5); scene.add(fireL);
+  var fire = C.field({ n: 30, r: 0.6, y0: 1, y1: 2.6, size: 0.6, color: "#ffa030", vy: 1, wander: 0.2 }); fire.position.set(7, 0, 6); scene.add(fire); K.tickable(W, fire);
+  var fireL = new T.PointLight("#ff9a40", 2, 12, 2); fireL.position.set(7, 2, 6); scene.add(fireL);
   var studyL = new T.PointLight("#ffb070", 1.6, 14, 2); studyL.position.set(22, 2, -7); scene.add(studyL);
   var hallL = new T.PointLight("#ffd0a0", 1.4, 30, 2); hallL.position.set(0, 6, -10); scene.add(hallL);
   W.ticks.push(function (t) { fireL.intensity = 1.8 + Math.sin(t * 13) * 0.3; });
@@ -159,7 +161,7 @@ KIT.register("hall", function () {
   var SPOTS = {
     pie: { p: V(9, 1.05, -2.6), name: "the pumpkin pie (Gryffindor)" }, eclairs: { p: V(4, 1.2, -20.5), name: "the éclairs (teachers' table)" },
     gravy: { p: V(-3, 1.05, -8), name: "the gravy boat (Hufflepuff)" }, turkey: { p: V(3, 1.25, -12), name: "a turkey (Ravenclaw)" },
-    potatoes: { p: V(0, 1.2, 4.5), name: "the sweet potatoes (on the brazier)" }, salad: { p: V(-9, 1.05, -4), name: "the arugula salad (Slytherin)" },
+    potatoes: { p: V(7, 1.2, 6), name: "the sweet potatoes (on the brazier)" }, salad: { p: V(-9, 1.05, -4), name: "the arugula salad (Slytherin)" },
   };
   var spotKeys = Object.keys(SPOTS), spotMesh = [], spotGlow = {};
   spotKeys.forEach(function (k) {

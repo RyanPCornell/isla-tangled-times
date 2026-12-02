@@ -120,14 +120,19 @@ window.KIT = (function () {
     }
     var wall = o.wall || "#e8dcc4", trim = o.trim || "#8a6a4a";
     if (o.back !== false) { B.add(new T.BoxGeometry(w, h, th), V(x, h / 2, z - d / 2), null, 1, wall); B.add(new T.BoxGeometry(w, 0.25, th + 0.05), V(x, 0.12, z - d / 2 + 0.02), null, 1, trim); }
-    if (o.left !== false) { B.add(new T.BoxGeometry(th, h * (o.sideH || 1), d), V(x - w / 2, h * (o.sideH || 1) / 2, z), null, 1, wall); }
-    if (o.right !== false) { B.add(new T.BoxGeometry(th, h * (o.sideH || 1), d), V(x + w / 2, h * (o.sideH || 1) / 2, z), null, 1, wall); }
-    if (o.front) { B.add(new T.BoxGeometry(w, 0.6, th), V(x, 0.3, z + d / 2), null, 1, wall); }
-    if (W) {
-      if (o.back !== false) box(W, x, z - d / 2, w, 0.6);
-      if (o.left !== false) box(W, x - w / 2, z, 0.6, d);
-      if (o.right !== false) box(W, x + w / 2, z, 0.6, d);
+    // a side wall, with an optional doorway: door = [z centre, width]
+    var sh = h * (o.sideH || 1);
+    function side(sx, door) {
+      if (!door) { B.add(new T.BoxGeometry(th, sh, d), V(sx, sh / 2, z), null, 1, wall); if (W) box(W, sx, z, 0.6, d); return; }
+      var z0 = z - d / 2, z1 = z + d / 2, a = door[0] - door[1] / 2, b = door[0] + door[1] / 2, dh = Math.min(sh, 2.8);
+      [[z0, a], [b, z1]].forEach(function (seg) { var L = seg[1] - seg[0]; if (L <= 0.01) return; B.add(new T.BoxGeometry(th, sh, L), V(sx, sh / 2, (seg[0] + seg[1]) / 2), null, 1, wall); if (W) box(W, sx, (seg[0] + seg[1]) / 2, 0.6, L); });
+      if (sh > dh) B.add(new T.BoxGeometry(th, sh - dh, door[1]), V(sx, dh + (sh - dh) / 2, door[0]), null, 1, wall);   // over the doorway
+      B.add(new T.BoxGeometry(th + 0.12, 0.18, door[1] + 0.3), V(sx, dh, door[0]), null, 1, trim);
     }
+    if (o.left !== false) side(x - w / 2, o.doorL);
+    if (o.right !== false) side(x + w / 2, o.doorR);
+    if (o.front) { B.add(new T.BoxGeometry(w, 0.6, th), V(x, 0.3, z + d / 2), null, 1, wall); }
+    if (W && o.back !== false) box(W, x, z - d / 2, w, 0.6);
   }
   // furniture
   function table(B, W, x, z, w, d, h, color, rot) {

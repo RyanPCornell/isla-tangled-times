@@ -31,6 +31,7 @@ KIT.register("house", function () {
   };
   W.walkable = function (x, z) {
     if (x < -8 && z < 2.2) return x > -21.4 && z > -7.4 && z < 1.9;
+    if (x < -8) return z > 2.6 && z < 15 && x > -21.4;                 // the front yard, in front of the garage
     return x > -8.2 && x < 15.4 && z > -7.4 && z < 15;
   };
   var ground = W.ground = mesh(new T.PlaneGeometry(240, 240), std("#6a9a4a", { r: 1 }), 0, -0.12, 0); ground.rotation.x = -Math.PI / 2; scene.add(ground);
